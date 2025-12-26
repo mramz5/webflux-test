@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: webflux
+    version: 1.0.0-snapshot
+  r2dbc:
+    username: postgres
+    password: 44238313aA#@
+    url: r2dbc:postgresql://localhost:5432/accountsdb?currentSchema=accounts
+  sql:
+    init:
+      data-locations: classpath:sql/data.sql
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+  main:
+    allow-bean-definition-overriding: true
+product-service:
+  protocol: http
+  host: localhost
+  port: 8090
+  address: ${product-service.protocol}://${product-service.host}:${product-service.port}
+  uris:
+    - "/demo01/products"
+    - "/demo01/products/notorious"
+    - "/demo02/lec02/product/stream"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+logging:
+  level:
+    org:
+      springframework:
+        r2dbc:
+          DEBUG
